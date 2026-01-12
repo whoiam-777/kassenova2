@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KASSENOVA | Future Kitchen</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Unbounded"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        tech: {
+                            black: '#09090b', // Почти черный
+                            gray: '#18181b',  // Графит
+                            accent: '#f97316', // Оранжевый неон
+                            silver: '#e4e4e7' // Металл
+                        }
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #1f1f1f 1px, transparent 1px), linear-gradient(to bottom, #1f1f1f 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #e4e4e7;
+        }
+        /* Эффект шума на фоне */
+        .noise-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 50;
+        }
+        .grid-bg {
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        }
+        /* Скроллбар */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #f97316; }
+        
+        /* Bento карточки */
+        .bento-card {
+            background: #121214;
+            border: 1px solid #27272a;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .bento-card:hover {
+            transform: translateY(-5px);
+            border-color: #f97316;
+            box-shadow: 0 10px 30px -10px rgba(249, 115, 22, 0.3);
+        }
+    </style>
+</head>
+<body class="font-body overflow-x-hidden selection:bg-tech-accent selection:text-black">
+
+    <div class="noise-bg"></div>
+
+    <nav class="fixed top-0 w-full z-40 bg-[#09090b]/80 backdrop-blur-md border-b border-white/5">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-display font-black text-xl tracking-tighter">
+                KSSNV<span class="text-tech-accent">.</span>
+            </a>
+            
+            <div class="hidden md:flex gap-8 text-xs font-bold uppercase tracking-widest text-zinc-500">
+                <a href="#hero" class="hover:text-white transition">Intro</a>
+                <a href="#catalog" class="hover:text-white transition">Catalog</a>
+                <a href="#tech" class="hover:text-white transition">Technology</a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-white text-xl"><i class="fas fa-bars"></i></button>
+        </div>
+        
+        <div id="mobile-menu" class="absolute top-full left-0 w-full bg-tech-black border-b border-white/10 p-6 flex-col gap-4 hidden">
+            <a href="#catalog" class="text-xl font-display font-bold">Каталог</a>
+            <a href="https://wa.me/77000000000" class="text-tech-accent">WhatsApp</a>
+        </div>
+    </nav>
+
+    <section id="hero" class="relative min-h-screen flex flex-col justify-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 grid-bg opacity-20 pointer-events-none"></div>
+        
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-tech-accent/20 rounded-full blur-[120px] animate-pulse"></div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 border border-white/10 bg-white/5 rounded-full px-4 py-1.5 mb-8" data-aos="fade-down">
+                <span class="w-2 h-2 rounded-full bg-tech-accent animate-ping"></span>
+                <span class="text-[10px] uppercase tracking-widest font-bold text-zinc-400">Pre-Order Open</span>
+            </div>
+            
+            <h1 class="font-display font-black text-5xl md:text-8xl leading-none mb-6 uppercase" data-aos="zoom-in">
+                Future <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-zinc-600">Cooking.</span>
+            </h1>
+            
+            <p class="text-zinc-400 max-w-xl mx-auto mb-10 text-lg md:text-xl font-light">
+                Техника Kassenova — это инженерный шедевр на вашей кухне. 
+                Готовьте быстрее, вкуснее и технологичнее.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up">
+                <a href="#catalog" class="bg-white text-black px-8 py-4 rounded font-bold hover:bg-tech-accent transition hover:scale-105 flex items-center justify-center gap-2">
+                    Выбрать модель <i class="fas fa-arrow-down transform -rotate-45"></i>
+                </a>
+                <a href="https://wa.me/77000000000" class="border border-white/20 text-white px-8 py-4 rounded font-bold hover:bg-white/5 transition flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp"></i> Консультация
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 w-full py-4 bg-tech-accent/10 border-t border-tech-accent/20 overflow-hidden">
+            <div class="whitespace-nowrap flex gap-8 text-tech-accent font-display font-bold text-sm uppercase tracking-widest animate-[float_10s_linear_infinite]" style="animation: scroll 20s linear infinite;">
+                <span>/// Premium Quality</span> <span>/// Fast Delivery</span> <span>/// Smart Technology</span> <span>/// Kassenova 2026</span>
+                <span>/// Premium Quality</span> <span>/// Fast Delivery</span> <span>/// Smart Technology</span> <span>/// Kassenova 2026</span>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    </style>
+
+    <section id="catalog" class="py-24 bg-tech-black relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-display text-4xl font-bold uppercase mb-2">Каталог</h2>
+                    <p class="text-zinc-500">Выберите своё устройство</p>
+                </div>
+                <div class="hidden md:block text-right">
+                    <div class="text-3xl font-display font-bold text-tech-accent">04</div>
+                    <div class="text-xs uppercase tracking-widest text-zinc-600">Доступных лота</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-4 h-auto md:h-[800px]">
+                
+                <div class="md:col-span-2 md:row-span-2 bento-card rounded-3xl p-8 relative group overflow-hidden flex flex-col justify-between" data-aos="fade-right">
+                    <div class="absolute top-0 right-0 p-8 opacity-20 group-hover:opacity-100 transition duration-500">
+                        <i class="fas fa-wind text-6xl text-white"></i>
+                    </div>
+                    
+                    <div class="z-10">
+                        <div class="bg-tech-accent text-black text-xs font-bold px-3 py-1 rounded w-fit mb-4">FLAGSHIP</div>
+                        <h3 class="font-display text-3xl md:text-5xl font-bold mb-2">AirFryer<br>Pro X1</h3>
+                        <p class="text-zinc-400 mb-6">Без масла. Без дыма. Только вкус.</p>
+                        <div class="text-2xl font-bold text-white mb-6">35 990 ₸ <span class="text-sm text-zinc-600 line-through">45 000</span></div>
+                        <a href="https://wa.me/77000000000?text=Заказ: Аэрогриль" class="inline-block border border-white/20 hover:bg-white hover:text-black text-white px-6 py-3 rounded-full transition">Купить сейчас</a>
+                    </div>
+
+                    <div class="mt-8 w-full h-64 bg-zinc-800 rounded-2xl overflow-hidden relative">
+                         <img src="images/airfryer.jpg" alt="AirFryer" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 bento-card rounded-3xl p-8 relative group overflow-hidden flex flex-row items-center gap-6" data-aos="fade-left">
+                    <div class="flex-1 z-10">
+                        <h3 class="font-display text-2xl font-bold mb-2">WaffleMaker<br>Slim</h3>
+                        <p class="text-zinc-400 text-sm mb-4">Венские вафли за 3 минуты. Антипригарное покрытие нового поколения.</p>
+                        <div class="text-xl font-bold text-tech-accent mb-4">18 990 ₸</div>
+                        <a href="https://wa.me/77000000000?text=Заказ: Вафельница" class="text-xs uppercase font-bold border-b border-white pb-1 hover:text-tech-accent hover:border-tech-accent transition">Заказать &rarr;</a>
+                    </div>
+                    <div class="w-1/2 h-full bg-zinc-800 rounded-xl overflow-hidden">
+                        <img src="images/waffle.jpg" alt="Waffle" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                </div>
+
+                <div class="bento-card rounded-3xl p-6 flex flex-col justify-center items-center text-center group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-zinc-800 rounded-full flex items-center justify-center mb-4 group-hover:bg-tech-accent group-hover:text-black transition">
+                        <i class="fas fa-layer-group text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg">Kit Pack</h3>
+                    <p class="text-xs text-zinc-500 mt-2">Набор форм (Скоро)</p>
+                </div>
+
+                <div class="bento-card rounded-3xl p-6 flex flex-col justify-center items-center text-center group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-zinc-800 rounded-full flex items-center justify-center mb-4 group-hover:bg-white group-hover:text-black transition">
+                        <i class="fas fa-book text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg">E-Book</h3>
+                    <p class="text-xs text-zinc-500 mt-2">Книга рецептов (PDF)</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="py-20 border-t border-white/10">
+        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8 text-center">
+            <div data-aos="fade-up">
+                <div class="text-5xl font-display font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-800">200°C</div>
+                <p class="text-sm uppercase tracking-widest text-tech-accent mt-2">Max Temperature</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="100">
+                <div class="text-5xl font-display font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-800">360°</div>
+                <p class="text-sm uppercase tracking-widest text-tech-accent mt-2">Air Circulation</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="200">
+                <div class="text-5xl font-display font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-800">12m</div>
+                <p class="text-sm uppercase tracking-widest text-tech-accent mt-2">Warranty</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-12 border-t border-white/10">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <div class="font-display font-black text-2xl tracking-tighter">KSSNV.</div>
+                <div class="text-zinc-600 text-sm">Engineered for taste.</div>
+            </div>
+            <div class="flex gap-6">
+                <a href="https://t.me/aselya123450" class="hover:text-tech-accent transition">Telegram</a>
+                <a href="https://wa.me/77000000000" class="hover:text-tech-accent transition">WhatsApp</a>
+                <a href="#" class="hover:text-tech-accent transition">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-8 right-8 z-50 flex flex-col gap-3">
+        <a href="https://wa.me/77000000000" class="w-14 h-14 bg-tech-accent rounded-full flex items-center justify-center text-black text-2xl hover:scale-110 transition shadow-[0_0_20px_rgba(249,115,22,0.5)]">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true });
+        
+        // Mobile menu logic
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+    </script>
+</body>
+</html>
