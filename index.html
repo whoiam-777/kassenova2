@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KASSENOVA | Future Kitchen</title>
+    <title>KASSENOVA | Royal Home Collection</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
     <script src="https://cdn.tailwindcss.com"></script>
     
     <script>
@@ -16,19 +17,30 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        display: ['"Unbounded"', 'sans-serif'],
-                        body: ['"Inter"', 'sans-serif'],
+                        heading: ['"Cinzel"', 'serif'],
+                        body: ['"Montserrat"', 'sans-serif'],
                     },
                     colors: {
-                        tech: {
-                            black: '#09090b', // Почти черный
-                            gray: '#18181b',  // Графит
-                            accent: '#f97316', // Оранжевый неон
-                            silver: '#e4e4e7' // Металл
+                        lux: {
+                            black: '#0a0a0a', // Глубокий черный
+                            dark: '#111111',  // Графит
+                            gold: '#d4af37',  // Классическое золото
+                            goldLight: '#f3e5ab', // Светлое золото
                         }
                     },
                     backgroundImage: {
-                        'grid-pattern': "linear-gradient(to right, #1f1f1f 1px, transparent 1px), linear-gradient(to bottom, #1f1f1f 1px, transparent 1px)",
+                        'gold-gradient': "linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c)",
+                        'dark-gradient': "radial-gradient(circle at center, #1a1a1a 0%, #000000 100%)",
+                    },
+                    animation: {
+                        'shimmer': 'shimmer 3s linear infinite',
+                        'slow-spin': 'spin 20s linear infinite',
+                    },
+                    keyframes: {
+                        shimmer: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '100%': { backgroundPosition: '200% 50%' },
+                        }
                     }
                 }
             }
@@ -38,218 +50,324 @@
     <style>
         body {
             background-color: #050505;
-            color: #e4e4e7;
+            color: #fff;
+            overflow-x: hidden;
         }
-        /* Эффект шума на фоне */
-        .noise-bg {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: url('https://grainy-gradients.vercel.app/noise.svg');
-            opacity: 0.05;
-            pointer-events: none;
-            z-index: 50;
+
+        /* Золотой текст с переливом */
+        .text-gold {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
         }
-        .grid-bg {
-            background-size: 40px 40px;
-            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+
+        /* Золотая рамка */
+        .border-gold {
+            border: 1px solid transparent;
+            background: linear-gradient(#111, #111) padding-box,
+                        linear-gradient(45deg, #bf953f, #b38728) border-box;
         }
+
+        /* Эффект свечения */
+        .glow-effect {
+            box-shadow: 0 0 50px rgba(191, 149, 63, 0.1);
+        }
+
         /* Скроллбар */
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: #09090b; }
-        ::-webkit-scrollbar-thumb { background: #f97316; }
-        
-        /* Bento карточки */
-        .bento-card {
-            background: #121214;
-            border: 1px solid #27272a;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #bf953f, #b38728); border-radius: 3px; }
+
+        /* Иконки в кружочках */
+        .icon-box {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            border: 1px solid rgba(191, 149, 63, 0.3);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: #d4af37;
+            margin: 0 auto 1rem;
+            transition: all 0.5s ease;
         }
-        .bento-card:hover {
-            transform: translateY(-5px);
-            border-color: #f97316;
-            box-shadow: 0 10px 30px -10px rgba(249, 115, 22, 0.3);
+        .icon-box:hover {
+            background: #d4af37;
+            color: #000;
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
         }
     </style>
 </head>
-<body class="font-body overflow-x-hidden selection:bg-tech-accent selection:text-black">
+<body class="font-body selection:bg-lux-gold selection:text-black">
 
-    <div class="noise-bg"></div>
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-0 left-0 w-full h-[500px] bg-lux-gold/5 blur-[150px]"></div>
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-lux-gold/5 blur-[150px]"></div>
+    </div>
 
-    <nav class="fixed top-0 w-full z-40 bg-[#09090b]/80 backdrop-blur-md border-b border-white/5">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="font-display font-black text-xl tracking-tighter">
-                KSSNV<span class="text-tech-accent">.</span>
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
+        <div class="container mx-auto px-6 py-5 flex justify-between items-center">
+            <a href="#" class="font-heading font-bold text-3xl tracking-[0.2em] text-gold relative group">
+                KASSENOVA
+                <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-lux-gold transition-all duration-500 group-hover:w-full"></span>
             </a>
-            
-            <div class="hidden md:flex gap-8 text-xs font-bold uppercase tracking-widest text-zinc-500">
-                <a href="#hero" class="hover:text-white transition">Intro</a>
-                <a href="#catalog" class="hover:text-white transition">Catalog</a>
-                <a href="#tech" class="hover:text-white transition">Technology</a>
+
+            <div class="hidden md:flex gap-12 text-xs font-bold uppercase tracking-[0.15em] text-gray-400">
+                <a href="#hero" class="hover:text-lux-gold transition duration-300">Главная</a>
+                <a href="#collection" class="hover:text-lux-gold transition duration-300">Коллекция</a>
+                <a href="#excellence" class="hover:text-lux-gold transition duration-300">Преимущества</a>
+                <a href="#contacts" class="hover:text-lux-gold transition duration-300">Контакты</a>
             </div>
 
-            <button id="menu-btn" class="md:hidden text-white text-xl"><i class="fas fa-bars"></i></button>
+            <div class="flex items-center gap-6">
+                <a href="https://wa.me/77058111630" class="hidden md:flex items-center gap-3 border border-lux-gold/30 px-6 py-2 rounded-none hover:bg-lux-gold hover:text-black transition duration-500">
+                    <span class="text-xs uppercase font-bold tracking-widest">Связаться</span>
+                </a>
+                <button id="menu-btn" class="md:hidden text-2xl text-lux-gold"><i class="fas fa-bars"></i></button>
+            </div>
         </div>
-        
-        <div id="mobile-menu" class="absolute top-full left-0 w-full bg-tech-black border-b border-white/10 p-6 flex-col gap-4 hidden">
-            <a href="#catalog" class="text-xl font-display font-bold">Каталог</a>
-            <a href="https://wa.me/77000000000" class="text-tech-accent">WhatsApp</a>
+
+        <div id="mobile-menu" class="absolute top-full left-0 w-full bg-black border-b border-lux-gold/20 p-8 flex flex-col gap-6 transform -translate-y-[150%] transition-transform duration-500 -z-10 opacity-0 pointer-events-none">
+            <a href="#hero" class="mobile-link text-xl font-heading text-white hover:text-lux-gold">Главная</a>
+            <a href="#collection" class="mobile-link text-xl font-heading text-white hover:text-lux-gold">Коллекция</a>
+            <a href="#excellence" class="mobile-link text-xl font-heading text-white hover:text-lux-gold">Преимущества</a>
+            <a href="https://wa.me/77058111630" class="text-lux-gold font-bold uppercase tracking-widest border-t border-white/10 pt-4">WhatsApp VIP</a>
         </div>
     </nav>
 
-    <section id="hero" class="relative min-h-screen flex flex-col justify-center pt-20 overflow-hidden">
-        <div class="absolute inset-0 grid-bg opacity-20 pointer-events-none"></div>
-        
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-tech-accent/20 rounded-full blur-[120px] animate-pulse"></div>
-
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div class="container mx-auto px-6 relative z-10 text-center">
-            <div class="inline-flex items-center gap-2 border border-white/10 bg-white/5 rounded-full px-4 py-1.5 mb-8" data-aos="fade-down">
-                <span class="w-2 h-2 rounded-full bg-tech-accent animate-ping"></span>
-                <span class="text-[10px] uppercase tracking-widest font-bold text-zinc-400">Pre-Order Open</span>
+            
+            <div class="mb-6" data-aos="fade-down" data-aos-duration="1500">
+                <i class="fas fa-crown text-4xl text-gold mb-4 animate-pulse"></i>
+                <p class="text-xs uppercase tracking-[0.5em] text-gray-400">Official Distributor</p>
             </div>
-            
-            <h1 class="font-display font-black text-5xl md:text-8xl leading-none mb-6 uppercase" data-aos="zoom-in">
-                Future <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-zinc-600">Cooking.</span>
+
+            <h1 class="font-heading text-5xl md:text-8xl lg:text-9xl font-bold mb-8 leading-tight" data-aos="zoom-in" data-aos-duration="1200">
+                <span class="block text-white">ROYAL</span>
+                <span class="text-gold">KITCHEN</span>
             </h1>
-            
-            <p class="text-zinc-400 max-w-xl mx-auto mb-10 text-lg md:text-xl font-light">
-                Техника Kassenova — это инженерный шедевр на вашей кухне. 
-                Готовьте быстрее, вкуснее и технологичнее.
+
+            <p class="max-w-2xl mx-auto text-gray-400 text-lg font-light leading-relaxed mb-12" data-aos="fade-up" data-aos-delay="300">
+                Исключительная техника для тех, кто не привык к компромиссам. 
+                Совершенство форм и технологий в каждой детали вашего дома.
             </p>
 
-            <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up">
-                <a href="#catalog" class="bg-white text-black px-8 py-4 rounded font-bold hover:bg-tech-accent transition hover:scale-105 flex items-center justify-center gap-2">
-                    Выбрать модель <i class="fas fa-arrow-down transform -rotate-45"></i>
+            <div class="flex flex-col md:flex-row justify-center gap-6" data-aos="fade-up" data-aos-delay="500">
+                <a href="#collection" class="group relative px-10 py-4 bg-lux-gold text-black font-bold uppercase tracking-widest overflow-hidden">
+                    <span class="relative z-10 group-hover:text-white transition-colors duration-300">Открыть Каталог</span>
+                    <div class="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                    <div class="absolute inset-0 bg-black transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 delay-75 origin-left opacity-10"></div>
                 </a>
-                <a href="https://wa.me/77000000000" class="border border-white/20 text-white px-8 py-4 rounded font-bold hover:bg-white/5 transition flex items-center justify-center gap-2">
-                    <i class="fab fa-whatsapp"></i> Консультация
+                <a href="https://wa.me/77058111630" class="px-10 py-4 border border-white/20 text-white font-bold uppercase tracking-widest hover:border-lux-gold hover:text-lux-gold transition duration-300">
+                    Консультация
                 </a>
             </div>
         </div>
 
-        <div class="absolute bottom-0 w-full py-4 bg-tech-accent/10 border-t border-tech-accent/20 overflow-hidden">
-            <div class="whitespace-nowrap flex gap-8 text-tech-accent font-display font-bold text-sm uppercase tracking-widest animate-[float_10s_linear_infinite]" style="animation: scroll 20s linear infinite;">
-                <span>/// Premium Quality</span> <span>/// Fast Delivery</span> <span>/// Smart Technology</span> <span>/// Kassenova 2026</span>
-                <span>/// Premium Quality</span> <span>/// Fast Delivery</span> <span>/// Smart Technology</span> <span>/// Kassenova 2026</span>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-lux-gold/10 rounded-full animate-slow-spin pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-lux-gold/20 rounded-full animate-slow-spin pointer-events-none" style="animation-direction: reverse;"></div>
+    </section>
+
+    <section id="excellence" class="py-24 bg-[#0a0a0a] relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="font-heading text-4xl text-white mb-4">Почему KASSENOVA?</h2>
+                <div class="w-24 h-[2px] bg-gold-gradient mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="0">
+                    <div class="icon-box"><i class="fas fa-gem"></i></div>
+                    <h3 class="font-heading text-xl text-white mb-2">Премиум</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Качество Lux</p>
+                </div>
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="icon-box"><i class="fas fa-shipping-fast"></i></div>
+                    <h3 class="font-heading text-xl text-white mb-2">Доставка</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Быстро и надежно</p>
+                </div>
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="font-heading text-xl text-white mb-2">Гарантия</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Официальный дилер</p>
+                </div>
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="icon-box"><i class="fas fa-gift"></i></div>
+                    <h3 class="font-heading text-xl text-white mb-2">Бонусы</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Подарки клиентам</p>
+                </div>
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="icon-box"><i class="fas fa-headset"></i></div>
+                    <h3 class="font-heading text-xl text-white mb-2">Сервис</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Поддержка 24/7</p>
+                </div>
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="500">
+                    <div class="icon-box"><i class="fas fa-check-circle"></i></div>
+                    <h3 class="font-heading text-xl text-white mb-2">Проверка</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Контроль брака</p>
+                </div>
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="600">
+                    <div class="icon-box"><i class="fas fa-box-open"></i></div>
+                    <h3 class="font-heading text-xl text-white mb-2">Упаковка</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Надежная защита</p>
+                </div>
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="700">
+                    <div class="icon-box"><i class="fas fa-star"></i></div>
+                    <h3 class="font-heading text-xl text-white mb-2">Отзывы</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Доверие тысяч</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <style>
-        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    </style>
-
-    <section id="catalog" class="py-24 bg-tech-black relative z-10">
+    <section id="collection" class="py-24 relative">
         <div class="container mx-auto px-6">
-            <div class="flex justify-between items-end mb-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-white/10 pb-8">
                 <div>
-                    <h2 class="font-display text-4xl font-bold uppercase mb-2">Каталог</h2>
-                    <p class="text-zinc-500">Выберите своё устройство</p>
+                    <h2 class="font-heading text-4xl md:text-6xl font-bold text-white mb-2">EXCLUSIVE <br> <span class="text-gold italic">COLLECTION</span></h2>
                 </div>
-                <div class="hidden md:block text-right">
-                    <div class="text-3xl font-display font-bold text-tech-accent">04</div>
-                    <div class="text-xs uppercase tracking-widest text-zinc-600">Доступных лота</div>
+                <div class="text-gray-500 font-body text-sm max-w-xs text-right mt-6 md:mt-0">
+                    Лимитированная серия бытовой техники. <br> Только лучшее для вашей кухни.
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-4 h-auto md:h-[800px]">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                 
-                <div class="md:col-span-2 md:row-span-2 bento-card rounded-3xl p-8 relative group overflow-hidden flex flex-col justify-between" data-aos="fade-right">
-                    <div class="absolute top-0 right-0 p-8 opacity-20 group-hover:opacity-100 transition duration-500">
-                        <i class="fas fa-wind text-6xl text-white"></i>
+                <div class="group relative bg-[#0f0f0f] border border-white/5 hover:border-lux-gold/50 transition-colors duration-500 p-8 md:p-12" data-aos="fade-right">
+                    <div class="absolute top-6 left-0 bg-lux-gold text-black text-xs font-bold px-4 py-2 uppercase tracking-widest z-20">Best Seller</div>
+                    
+                    <div class="relative aspect-[4/5] mb-10 overflow-hidden bg-[#050505]">
+                        <img src="images/airfryer.jpg" alt="AirFryer" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-110 transition duration-1000">
+                        <div class="absolute inset-4 border border-lux-gold/0 group-hover:border-lux-gold/50 transition duration-500"></div>
+                    </div>
+
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-heading text-3xl text-white group-hover:text-gold transition duration-300">Royal AirFryer</h3>
+                        <div class="text-right">
+                            <div class="text-xs text-gray-500 line-through mb-1">45 000 ₸</div>
+                            <div class="text-2xl font-bold text-gold">35 990 ₸</div>
+                        </div>
                     </div>
                     
-                    <div class="z-10">
-                        <div class="bg-tech-accent text-black text-xs font-bold px-3 py-1 rounded w-fit mb-4">FLAGSHIP</div>
-                        <h3 class="font-display text-3xl md:text-5xl font-bold mb-2">AirFryer<br>Pro X1</h3>
-                        <p class="text-zinc-400 mb-6">Без масла. Без дыма. Только вкус.</p>
-                        <div class="text-2xl font-bold text-white mb-6">35 990 ₸ <span class="text-sm text-zinc-600 line-through">45 000</span></div>
-                        <a href="https://wa.me/77000000000?text=Заказ: Аэрогриль" class="inline-block border border-white/20 hover:bg-white hover:text-black text-white px-6 py-3 rounded-full transition">Купить сейчас</a>
-                    </div>
+                    <p class="text-gray-400 font-light mb-8 text-sm leading-relaxed border-l-2 border-lux-gold/30 pl-4">
+                        Интеллектуальная система приготовления без масла. Сенсорное управление, чаша 5 литров и безупречный черный глянец.
+                    </p>
 
-                    <div class="mt-8 w-full h-64 bg-zinc-800 rounded-2xl overflow-hidden relative">
-                         <img src="images/airfryer.jpg" alt="AirFryer" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    </div>
+                    <a href="https://wa.me/77058111630?text=Здравствуйте! Хочу заказать Аэрогриль" class="w-full block text-center border border-white/20 py-4 text-white text-sm uppercase tracking-[0.2em] hover:bg-lux-gold hover:text-black hover:border-lux-gold transition duration-300">
+                        Оформить Предзаказ
+                    </a>
                 </div>
 
-                <div class="md:col-span-2 bento-card rounded-3xl p-8 relative group overflow-hidden flex flex-row items-center gap-6" data-aos="fade-left">
-                    <div class="flex-1 z-10">
-                        <h3 class="font-display text-2xl font-bold mb-2">WaffleMaker<br>Slim</h3>
-                        <p class="text-zinc-400 text-sm mb-4">Венские вафли за 3 минуты. Антипригарное покрытие нового поколения.</p>
-                        <div class="text-xl font-bold text-tech-accent mb-4">18 990 ₸</div>
-                        <a href="https://wa.me/77000000000?text=Заказ: Вафельница" class="text-xs uppercase font-bold border-b border-white pb-1 hover:text-tech-accent hover:border-tech-accent transition">Заказать &rarr;</a>
+                <div class="group relative bg-[#0f0f0f] border border-white/5 hover:border-lux-gold/50 transition-colors duration-500 p-8 md:p-12" data-aos="fade-left">
+                    <div class="absolute top-6 left-0 bg-white text-black text-xs font-bold px-4 py-2 uppercase tracking-widest z-20">New Arrival</div>
+                    
+                    <div class="relative aspect-[4/5] mb-10 overflow-hidden bg-[#050505]">
+                        <img src="images/waffle.jpg" alt="Waffle Maker" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-110 transition duration-1000">
+                        <div class="absolute inset-4 border border-lux-gold/0 group-hover:border-lux-gold/50 transition duration-500"></div>
                     </div>
-                    <div class="w-1/2 h-full bg-zinc-800 rounded-xl overflow-hidden">
-                        <img src="images/waffle.jpg" alt="Waffle" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    </div>
-                </div>
 
-                <div class="bento-card rounded-3xl p-6 flex flex-col justify-center items-center text-center group" data-aos="fade-up" data-aos-delay="100">
-                    <div class="w-16 h-16 bg-zinc-800 rounded-full flex items-center justify-center mb-4 group-hover:bg-tech-accent group-hover:text-black transition">
-                        <i class="fas fa-layer-group text-2xl"></i>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-heading text-3xl text-white group-hover:text-gold transition duration-300">Grand Waffle</h3>
+                        <div class="text-right">
+                            <div class="text-xs text-gray-500 line-through mb-1">25 000 ₸</div>
+                            <div class="text-2xl font-bold text-gold">18 990 ₸</div>
+                        </div>
                     </div>
-                    <h3 class="font-display font-bold text-lg">Kit Pack</h3>
-                    <p class="text-xs text-zinc-500 mt-2">Набор форм (Скоро)</p>
-                </div>
+                    
+                    <p class="text-gray-400 font-light mb-8 text-sm leading-relaxed border-l-2 border-lux-gold/30 pl-4">
+                        Венская классика на вашей кухне. Мгновенный нагрев, сменные антипригарные панели и премиальный дизайн корпуса.
+                    </p>
 
-                <div class="bento-card rounded-3xl p-6 flex flex-col justify-center items-center text-center group" data-aos="fade-up" data-aos-delay="200">
-                    <div class="w-16 h-16 bg-zinc-800 rounded-full flex items-center justify-center mb-4 group-hover:bg-white group-hover:text-black transition">
-                        <i class="fas fa-book text-2xl"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg">E-Book</h3>
-                    <p class="text-xs text-zinc-500 mt-2">Книга рецептов (PDF)</p>
+                    <a href="https://wa.me/77058111630?text=Здравствуйте! Хочу заказать Вафельницу" class="w-full block text-center border border-white/20 py-4 text-white text-sm uppercase tracking-[0.2em] hover:bg-lux-gold hover:text-black hover:border-lux-gold transition duration-300">
+                        Оформить Предзаказ
+                    </a>
                 </div>
 
             </div>
         </div>
     </section>
 
-    <section id="tech" class="py-20 border-t border-white/10">
-        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8 text-center">
-            <div data-aos="fade-up">
-                <div class="text-5xl font-display font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-800">200°C</div>
-                <p class="text-sm uppercase tracking-widest text-tech-accent mt-2">Max Temperature</p>
-            </div>
-            <div data-aos="fade-up" data-aos-delay="100">
-                <div class="text-5xl font-display font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-800">360°</div>
-                <p class="text-sm uppercase tracking-widest text-tech-accent mt-2">Air Circulation</p>
-            </div>
-            <div data-aos="fade-up" data-aos-delay="200">
-                <div class="text-5xl font-display font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-800">12m</div>
-                <p class="text-sm uppercase tracking-widest text-tech-accent mt-2">Warranty</p>
-            </div>
+    <div class="py-6 bg-lux-gold text-black overflow-hidden">
+        <div class="whitespace-nowrap flex gap-12 font-heading font-bold text-xl uppercase tracking-widest" style="animation: scroll 20s linear infinite;">
+            <span>★ Premium Quality</span> <span>★ Kassenova Home</span> <span>★ Limited Edition</span> <span>★ Luxury Style</span>
+            <span>★ Premium Quality</span> <span>★ Kassenova Home</span> <span>★ Limited Edition</span> <span>★ Luxury Style</span>
+            <span>★ Premium Quality</span> <span>★ Kassenova Home</span> <span>★ Limited Edition</span> <span>★ Luxury Style</span>
         </div>
-    </section>
+    </div>
+    <style>@keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }</style>
 
-    <footer class="bg-black py-12 border-t border-white/10">
-        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-            <div class="text-center md:text-left">
-                <div class="font-display font-black text-2xl tracking-tighter">KSSNV.</div>
-                <div class="text-zinc-600 text-sm">Engineered for taste.</div>
+    <footer id="contacts" class="bg-[#050505] pt-24 pb-12 border-t border-white/10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-20 text-center md:text-left">
+                <div>
+                    <h2 class="font-heading text-3xl text-gold mb-6">KASSENOVA</h2>
+                    <p class="text-gray-500 font-light text-sm leading-relaxed max-w-xs mx-auto md:mx-0">
+                        Бренд, создающий эстетику быта. Мы верим, что техника должна быть не только функциональной, но и восхитительно красивой.
+                    </p>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <h4 class="font-heading text-white uppercase tracking-widest mb-2">Контакты</h4>
+                    <a href="tel:+77058111630" class="text-gray-400 hover:text-gold transition text-sm">+7 (705) 811 16 30</a>
+                    <a href="https://t.me/aselya123450" class="text-gray-400 hover:text-gold transition text-sm">@aselya123450</a>
+                    <p class="text-gray-600 text-xs mt-4">Ежедневно: 09:00 - 22:00</p>
+                </div>
+                <div>
+                    <h4 class="font-heading text-white uppercase tracking-widest mb-6">Мы в соцсетях</h4>
+                    <div class="flex justify-center md:justify-start gap-6">
+                        <a href="https://t.me/aselya123450" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-gold hover:text-black hover:border-gold transition duration-300">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+                        <a href="https://wa.me/77058111630" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-gold hover:text-black hover:border-gold transition duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-gold hover:text-black hover:border-gold transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
             </div>
-            <div class="flex gap-6">
-                <a href="https://t.me/aselya123450" class="hover:text-tech-accent transition">Telegram</a>
-                <a href="https://wa.me/77000000000" class="hover:text-tech-accent transition">WhatsApp</a>
-                <a href="#" class="hover:text-tech-accent transition">Instagram</a>
+            
+            <div class="text-center pt-8 border-t border-white/5">
+                <p class="text-gray-700 text-xs font-heading uppercase tracking-widest">© 2026 KASSENOVA. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
 
-    <div class="fixed bottom-8 right-8 z-50 flex flex-col gap-3">
-        <a href="https://wa.me/77000000000" class="w-14 h-14 bg-tech-accent rounded-full flex items-center justify-center text-black text-2xl hover:scale-110 transition shadow-[0_0_20px_rgba(249,115,22,0.5)]">
-            <i class="fab fa-whatsapp"></i>
-        </a>
-    </div>
+    <a href="https://wa.me/77058111630" class="fixed bottom-8 right-8 z-50 w-16 h-16 bg-lux-gold rounded-full flex items-center justify-center text-black text-3xl shadow-[0_0_30px_rgba(212,175,55,0.4)] hover:scale-110 transition duration-300 animate-pulse">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ once: true });
-        
-        // Mobile menu logic
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 1000,
+        });
+
+        // Mobile Menu Logic
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            mobileMenu.classList.toggle('flex');
+        const menuIcon = menuBtn.querySelector('i');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('-translate-y-[150%]', 'opacity-0', 'pointer-events-none');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                mobileMenu.classList.add('-translate-y-[150%]', 'opacity-0', 'pointer-events-none');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', toggleMenu);
         });
     </script>
 </body>
